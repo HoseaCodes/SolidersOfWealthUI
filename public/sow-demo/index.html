@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Soldiers of Wealth</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #1F1F20; color: #eee; font-family: Arial, sans-serif; }
+      /* The 28px strip below the game holds the fullscreen button, so it never covers game controls. */
+      #canvas { display: block; height: calc(100% - 28px); aspect-ratio: 16 / 9; margin: 0 auto; outline: none; }
+      #overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #1F1F20; text-align: center; }
+      #play { padding: 14px 36px; border: 0; background: #D4AF37; color: #111; font-size: 18px; font-weight: bold; letter-spacing: 2px; cursor: pointer; }
+      #progress { width: 260px; accent-color: #D4AF37; }
+      #status { margin: 0; font-size: 14px; color: #bbb; }
+      #fullscreen { position: absolute; right: 0; bottom: 0; height: 28px; padding: 0 12px; border: 0; background: none; color: #eee; cursor: pointer; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas" width="1280" height="720" tabindex="-1"></canvas>
+    <div id="overlay">
+      <button id="play" type="button">PLAY DEMO</button>
+      <progress id="progress" max="1" value="0" aria-label="Loading demo" hidden></progress>
+      <p id="status" role="status"></p>
+    </div>
+    <button id="fullscreen" type="button" hidden>Fullscreen</button>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const mb = (bytes) => Math.round(bytes / 1e6);
+      const manifestReady = fetch('unity/manifest.json', { cache: 'no-cache' }).then((r) => {
+        if (!r.ok) throw new Error('Demo files not found');
+        return r.json();
+      });
+      const totalSize = (m) => Object.values(m.files).reduce((sum, f) => sum + f.size, 0);
+
+      manifestReady
+        .then((m) => { if (!$('play').hidden) $('status').textContent = `${mb(totalSize(m))} MB download`; })
+        .catch(showError);
+
+      function showError(error) {
+        console.error(error);
+        $('overlay').hidden = false;
+        $('play').hidden = true;
+        $('progress').hidden = true;
+        $('status').textContent = 'The demo could not load. Please refresh the page to try again.';
+      }
+
+      // Streams the parts in order, gunzips them, and returns a blob: URL for Unity.
+      async function loadFile(file, version, type, onBytes) {
+        async function* chunks() {
+          for (const part of file.parts) {
+            const response = await fetch(`unity/${part}?v=${version}`);
+            if (!response.ok) throw new Error(`${part}: HTTP ${response.status}`);
+            const reader = response.body.getReader();
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              onBytes(value.length);
+              yield value;
+            }
+          }
+        }
+        const source = chunks();
+        const stream = new ReadableStream({
+          async pull(controller) {
+            const { done, value } = await source.next();
+            if (done) controller.close();
+            else controller.enqueue(value);
+          },
+        }).pipeThrough(new DecompressionStream('gzip'));
+        const blob = await new Response(stream, { headers: { 'Content-Type': type } }).blob();
+        return URL.createObjectURL(blob);
+      }
+
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = src;
+          script.onload = resolve;
+          script.onerror = () => reject(new Error(`Could not load ${src}`));
+          document.body.appendChild(script);
+        });
+      }
+
+      // Downloading waits for this click so landing page visitors who don't play don't pay for it.
+      $('play').onclick = async () => {
+        $('play').hidden = true;
+        $('progress').hidden = false;
+        $('status').textContent = 'Loading…';
+        try {
+          const { version, files } = await manifestReady;
+          const total = totalSize({ files });
+          let loaded = 0;
+          const onBytes = (n) => {
+            loaded += n;
+            $('progress').value = loaded / total;
+            $('status').textContent = `Loading… ${mb(loaded)} of ${mb(total)} MB`;
+          };
+          const [dataUrl, frameworkUrl, codeUrl] = await Promise.all([
+            loadFile(files.data, version, 'application/octet-stream', onBytes),
+            loadFile(files.framework, version, 'text/javascript', onBytes),
+            loadFile(files.code, version, 'application/wasm', onBytes),
+            loadScript(`unity/loader.js?v=${version}`),
+          ]);
+          $('status').textContent = 'Starting…';
+          const unity = await createUnityInstance($('canvas'), {
+            // The game sets its own render resolution; Unity's automatic sizing crops it.
+            matchWebGLToCanvasSize: false,
+            dataUrl,
+            frameworkUrl,
+            codeUrl,
+            streamingAssetsUrl: 'StreamingAssets',
+            companyName: 'DefaultCompany',
+            productName: 'Soldiers-of-Wealth-Unity',
+            productVersion: '1.0',
+            // blob: URLs differ every visit, so Unity's own cache would only fill up storage.
+            cacheControl: () => 'no-store',
+          });
+          [dataUrl, frameworkUrl, codeUrl].forEach((url) => URL.revokeObjectURL(url));
+          $('overlay').hidden = true;
+          $('fullscreen').hidden = false;
+          $('fullscreen').onclick = () => unity.SetFullscreen(1);
+          $('canvas').focus();
+        } catch (error) {
+          showError(error);
+        }
+      };
+
+      // The landing page's own play button already asked, so it skips this one.
+      if (new URLSearchParams(location.search).has('autostart')) $('play').click();
+    </script>
+  </body>
+</html>

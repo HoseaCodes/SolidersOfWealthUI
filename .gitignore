@@ -15,3 +15,6 @@ yarn-error.log
 .DS_Store
 
 solider-of-wealth-firebase-adminsdk-fbsvc-22cd12bb3f.json
+
+# Raw Unity export; the site uses public/sow-demo (see scripts/import-unity-demo.js)
+/sow/
