@@ -1,21 +1,22 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { EconomicProvider } from './contexts/EconomicContext';
 import PrivateRoute from './components/auth/PrivateRoute';
 import AdminRoute from './components/auth/AdminRoute';
 import GameRoute from './components/auth/GameRoute';
-import LandingPage from './components/landing/LandingPage';
-import Login from './components/auth/Login';
-import Signup from './components/auth/Signup';
-import Game from './components/game/Game';
-import CommandCenter from './components/game/CommandCenter';
-import Dashboard from './components/dashboard/Dashboard';
-import AdminDashboard from './components/admin/AdminDashboard';
-import Profile from './components/profile/Profile';
-import TrainingLibrary from './components/training/TrainingLibrary';
-import TrainingAdmin from './components/training/TrainingAdmin';
 import CoinRun from './screens/CoinRun';
+
+// Loaded on demand so landing page visitors don't download the whole app.
+const Login = lazy(() => import('./components/auth/Login'));
+const Signup = lazy(() => import('./components/auth/Signup'));
+const Game = lazy(() => import('./components/game/Game'));
+const CommandCenter = lazy(() => import('./components/game/CommandCenter'));
+const Dashboard = lazy(() => import('./components/dashboard/Dashboard'));
+const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'));
+const Profile = lazy(() => import('./components/profile/Profile'));
+const TrainingLibrary = lazy(() => import('./components/training/TrainingLibrary'));
+const TrainingAdmin = lazy(() => import('./components/training/TrainingAdmin'));
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
       <EconomicProvider>
         <AuthProvider>
           <div className="App min-h-screen bg-gray-900 text-white">
+            <Suspense fallback={<p className="p-8 text-center" role="status">Loading…</p>}>
             <Routes>
               {/* <Route path="/" element={<LandingPage />} /> */}
               <Route path="/" element={<CoinRun />} />
@@ -67,6 +69,7 @@ function App() {
               } />
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
+            </Suspense>
           </div>
         </AuthProvider>
       </EconomicProvider>

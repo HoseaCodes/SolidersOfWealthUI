@@ -1,0 +1,245 @@
+/* Landing page. Everything is scoped to .sow-page so other routes are unaffected. */
+.sow-page {
+  --gold: #F0B429;
+  --red: #FC6B6B;
+  --green: #4CC38A;
+  --blue: #63B3ED;
+  --orange: #F6994A;
+  --purple: #B794F4;
+  --dark: #0A0A08;
+  --dark2: #121210;
+  --dark3: #1B1B17;
+  --border: rgba(240, 180, 41, 0.2);
+  --text: #F1EDDF;
+  --muted: #B0AA94;
+  --gutter: clamp(20px, 4vw, 56px);
+  --edge: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter))); /* aligns full-width bars with .sow-section */
+  --display: 'Black Ops One', Impact, sans-serif;
+  --mono: 'Share Tech Mono', ui-monospace, monospace;
+  min-height: 100vh;
+  background: var(--dark);
+  color: var(--text);
+  font: 400 18px/1.55 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.01em;
+}
+html:has(.sow-page) { scroll-behavior: smooth; background: #0A0A08; }
+.sow-page section[id] { scroll-margin-top: 64px; }
+.sow-page :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.sow-page h1, .sow-page h2, .sow-page h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: 1.05; }
+.sow-page h2 { font-size: clamp(30px, 4vw, 52px); }
+.sow-page svg { display: inline-block; flex-shrink: 0; vertical-align: -0.125em; }
+
+.tone-gold { color: var(--gold); } .tone-red { color: var(--red); } .tone-green { color: var(--green); }
+.tone-blue { color: var(--blue); } .tone-orange { color: var(--orange); } .tone-purple { color: var(--purple); }
+
+/* Shared pieces */
+.sow-section { max-width: 1360px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--gutter); }
+.sow-band { background: var(--dark2); border-block: 1px solid var(--border); }
+.sow-head { margin-bottom: 36px; }
+.sow-eyebrow { margin-bottom: 10px; color: var(--gold); font: 14px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.sow-eyebrow.tone-green { color: var(--green); } .sow-eyebrow.tone-red { color: var(--red); }
+.sow-lead { max-width: 60ch; margin-top: 14px; color: var(--muted); font-size: 20px; }
+.sow-label { color: var(--muted); font: 13px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.sow-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px;
+  border: 1px solid var(--gold); border-radius: 4px; background: var(--gold); color: #12100A;
+  font: 17px/1 var(--display); letter-spacing: 0.04em; cursor: pointer; transition: background 0.18s ease-out, transform 0.18s ease-out;
+}
+.sow-btn:hover { background: #FFD060; }
+.sow-btn:active { transform: scale(0.97); }
+.sow-btn:disabled { opacity: 0.55; cursor: wait; }
+.sow-btn-ghost { background: rgba(10, 10, 8, 0.6); color: var(--text); border-color: rgba(241, 237, 223, 0.45); }
+.sow-btn-ghost:hover { background: rgba(241, 237, 223, 0.16); }
+.sow-btn-small { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.sow-skip { position: fixed; top: 8px; left: 8px; z-index: 60; padding: 12px 18px; background: var(--gold); color: #12100A; transform: translateY(-200%); }
+.sow-skip:focus { transform: none; }
+
+/* Nav */
+.sow-nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 28px; min-height: 64px; padding: 0 var(--edge); background: linear-gradient(rgba(10, 10, 8, 0.85), transparent); transition: background-color 0.2s; }
+.sow-nav.solid { background-color: rgba(10, 10, 8, 0.97); }
+.sow-brand { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font: 26px/1 var(--display); letter-spacing: 0.06em; }
+.sow-nav ul { display: flex; gap: 4px; margin-right: auto; }
+.sow-nav li a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 18px; transition: color 0.18s; }
+.sow-nav li a:hover { color: var(--gold); }
+.sow-menu { display: none; min-width: 64px; min-height: 44px; }
+
+/* Hero */
+.sow-hero { position: relative; display: flex; align-items: center; min-height: min(78vh, 760px); min-height: min(78svh, 760px); padding: 104px var(--edge) 72px; overflow: hidden; }
+.sow-hero-art { position: absolute; top: 0; right: 0; width: 76%; height: 100%; object-fit: cover; }
+.sow-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--dark) 26%, rgba(10, 10, 8, 0.72) 48%, transparent 78%), linear-gradient(0deg, var(--dark), transparent 34%); }
+.sow-hero-copy { position: relative; z-index: 1; max-width: 640px; }
+.sow-hero h1 { font-size: clamp(46px, 7vw, 100px); line-height: 0.95; }
+.sow-hero h1 span { display: block; color: var(--gold); white-space: nowrap; }
+.sow-hero-synopsis { max-width: 34em; margin-top: 20px; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; }
+.sow-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* Games */
+.sow-games { padding-top: 8px; }
+.sow-games > h2 { margin-bottom: 20px; font-size: clamp(24px, 2.4vw, 32px); }
+.sow-game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.sow-game { position: relative; overflow: hidden; border-radius: 6px; background: var(--dark3); transition: transform 0.22s ease-out, box-shadow 0.22s ease-out; }
+.sow-poster { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.sow-poster img { width: 100%; height: 100%; object-fit: cover; }
+.sow-poster-play { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; }
+.sow-poster-play svg { box-sizing: content-box; padding: 22px 20px 22px 24px; border: 2px solid var(--text); border-radius: 50%; background: rgba(10, 10, 8, 0.65); transition: background 0.18s, color 0.18s; }
+.sow-game-body { padding: 18px 22px 24px; }
+.sow-game h3 { font-size: clamp(20px, 1.9vw, 26px); }
+.sow-game h3 button { text-align: left; text-transform: inherit; }
+.sow-game h3 button::after { content: ''; position: absolute; inset: 0; z-index: 1; cursor: pointer; } /* whole card is the target */
+.sow-meta { margin: 6px 0 8px; color: var(--gold); font: 14px/1.4 var(--mono); }
+.sow-game-body p:last-child { color: var(--muted); }
+.sow-game.playable:focus-within { outline: 3px solid var(--gold); outline-offset: 3px; }
+.sow-game.playable:focus-within button { outline: none; }
+.sow-desktop-note { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+@media (hover: hover) {
+  .sow-game.playable:hover { transform: scale(1.02); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7); }
+  .sow-game.playable:hover .sow-poster-play svg { background: var(--gold); color: #12100A; }
+}
+
+/* Player */
+.sow-player { width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 0; background: #000; color: var(--text); }
+.sow-player[open] { display: flex; flex-direction: column; align-items: center; }
+.sow-player::backdrop { background: #000; }
+.sow-player-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 56px; flex-shrink: 0; padding: 0 20px; font-family: var(--display); }
+.sow-player-bar button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; }
+.sow-player-bar button:hover { color: var(--gold); }
+.sow-player-stage { width: min(100vw, calc((100vh - 64px) * 16 / 9)); aspect-ratio: 16 / 9; margin: auto; overflow: hidden; }
+.sow-player-stage iframe { display: block; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
+
+/* Ticker */
+.sow-ticker { overflow: hidden; border-block: 1px solid var(--border); padding: 12px 0; font: 14px/1.4 var(--mono); }
+.sow-ticker > div { display: flex; width: max-content; animation: sow-ticker 40s linear infinite; }
+.sow-ticker span { padding-right: 56px; white-space: nowrap; }
+.sow-ticker b { font-weight: 400; }
+@keyframes sow-ticker { to { transform: translateX(-50%); } }
+
+/* Gameplay */
+.sow-loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
+.sow-loop li { display: grid; justify-items: start; gap: 4px; padding: 20px; border-top: 3px solid var(--gold); background: var(--dark3); }
+.sow-loop svg { margin-bottom: 8px; color: var(--gold); font-size: 26px; }
+.sow-loop strong { font: 18px/1.2 var(--display); text-transform: uppercase; }
+.sow-loop span { color: var(--muted); }
+.sow-mechanics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sow-mechanics article { padding: 26px; background: var(--dark3); }
+.sow-mechanics h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 20px; }
+.sow-mechanics p { color: var(--muted); }
+.sow-mechanics code { display: block; margin-top: 14px; font: 14px/1.4 var(--mono); }
+
+/* Events */
+.sow-events { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sow-events article { padding: clamp(24px, 3vw, 40px); border-top: 3px solid; }
+.sow-events .event-green { border-color: var(--green); background: linear-gradient(150deg, rgba(76, 195, 138, 0.14), var(--dark3) 60%); }
+.sow-events .event-red { border-color: var(--red); background: linear-gradient(150deg, rgba(252, 107, 107, 0.14), var(--dark3) 60%); }
+.sow-events h3 { margin-bottom: 14px; font-size: 40px; }
+.sow-events li { display: flex; gap: 14px; padding: 10px 0; }
+.sow-events li svg { margin-top: 5px; }
+
+/* Scoring */
+.sow-score, .sow-card { border: 1px solid var(--border); background: var(--dark3); padding: clamp(22px, 3vw, 40px); }
+.sow-score-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.sow-hearts { display: flex; gap: 6px; margin-top: 6px; color: var(--red); font-size: 20px; }
+.sow-hearts .lost { color: #4A4A42; }
+.sow-formula { color: var(--gold); font: clamp(18px, 2vw, 26px)/1.3 var(--display); }
+.sow-formula .sow-label { display: block; }
+.sow-event-now { font: 22px/1.3 var(--display); min-width: 5em; }
+.sow-page dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.sow-score dl div { padding: 20px; background: var(--dark); }
+.sow-score dd { font: clamp(20px, 2.6vw, 34px)/1.3 var(--display); font-variant-numeric: tabular-nums; }
+
+/* Leaderboard */
+.sow-season { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-bottom: 20px; padding: 20px 24px; border-left: 4px solid var(--gold); background: var(--dark3); }
+.sow-season-name { color: var(--gold); font: 26px/1.3 var(--display); text-transform: uppercase; }
+.sow-timer { font: 24px/1.4 var(--mono); }
+.sow-board { width: 100%; border-collapse: collapse; text-align: left; }
+.sow-board th { padding: 10px 20px; color: var(--muted); font: 13px/1.4 var(--mono); text-transform: uppercase; }
+.sow-board td { padding: 15px 20px; border-top: 1px solid var(--border); }
+.sow-board .rank { width: 56px; color: var(--muted); font-family: var(--display); }
+.sow-board .player { font-size: 20px; font-weight: 600; }
+.sow-board td.path { font: 15px/1.4 var(--mono); }
+.sow-board .score { text-align: right; }
+.sow-board td.score { color: var(--gold); font: 21px/1.3 var(--display); }
+.sow-board .sow-rank-1 { background: rgba(240, 180, 41, 0.09); }
+.sow-board .sow-rank-1 .rank { color: var(--gold); }
+.sow-badge { display: inline-block; margin-left: 12px; padding: 1px 8px; border: 1px solid var(--border); color: var(--gold); font: 13px/1.5 var(--mono); }
+
+/* Vote and signup */
+.sow-field, .sow-signup { max-width: 520px; }
+.sow-field label, .sow-signup label { display: block; margin-bottom: 6px; }
+.sow-page input { width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #77725F; border-radius: 4px; background: var(--dark3); color: var(--text); font: 17px/1 var(--mono); }
+.sow-page input::placeholder { color: #928C78; opacity: 1; }
+.sow-page input[aria-invalid='true'] { border-color: var(--red); }
+.sow-field [role='status'], .sow-signup [role='status'] { min-height: 28px; margin-top: 8px; }
+.sow-votes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+.sow-votes button { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--border); border-radius: 4px; background: var(--dark3); text-align: left; transition: border-color 0.18s; }
+.sow-votes button:not(:disabled):hover, .sow-votes button[aria-pressed='true'] { border-color: var(--gold); }
+.sow-votes strong { font: 24px/1.2 var(--display); text-transform: uppercase; }
+.sow-bar { height: 6px; margin-top: auto; overflow: hidden; background: #38382F; }
+.sow-bar i { display: block; height: 100%; background: var(--gold); transform-origin: 0 0; }
+.sow-vote-foot { display: flex; justify-content: space-between; color: var(--gold); }
+.sow-vote-foot em { font-style: normal; font-weight: 600; }
+
+/* Share */
+.sow-share { display: grid; grid-template-columns: 1fr minmax(0, 460px); align-items: center; gap: 48px; }
+.sow-share .sow-head { margin: 0; }
+.sow-card { display: grid; gap: 8px; text-align: center; }
+.sow-card-title { font: 26px/1.3 var(--display); text-transform: uppercase; }
+.sow-card-score { color: var(--gold); font: clamp(44px, 6vw, 64px)/1.1 var(--display); }
+.sow-card dl { margin: 12px 0; padding-top: 16px; border-top: 1px solid var(--border); }
+.sow-card dd { font: 20px/1.3 var(--display); }
+.sow-card [role='status'] { color: var(--muted); font-size: 16px; overflow-wrap: anywhere; }
+
+/* Founder */
+.sow-founder { display: grid; justify-items: center; text-align: center; }
+.sow-founder h2 { font-size: clamp(38px, 6vw, 76px); }
+.sow-founder h2 span { display: block; color: var(--gold); }
+.sow-perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 28px 0 36px; }
+.sow-perks svg { margin-right: 6px; color: var(--gold); }
+.sow-signup { width: 100%; text-align: left; }
+.sow-signup > div { display: flex; gap: 8px; }
+
+/* Footer */
+.sow-footer { padding: 56px var(--edge) 32px; border-top: 1px solid var(--border); color: var(--muted); }
+.sow-footer-cols, .sow-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; max-width: 1360px; margin: 0 auto; }
+.sow-footer-brand { color: var(--gold); font: 22px/1.4 var(--display); text-transform: uppercase; }
+.sow-footer h2 { font-size: 17px; color: var(--text); }
+.sow-footer a { display: inline-flex; align-items: center; min-height: 44px; transition: color 0.18s; }
+.sow-footer a:hover, .sow-legal a { color: var(--gold); }
+.sow-legal { gap: 4px 32px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 16px; align-items: center; }
+
+/* Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .sow-reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.35s ease-out, transform 0.35s ease-out; }
+  .sow-reveal.visible { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.sow-page) { scroll-behavior: auto; }
+  .sow-page *, .sow-page *::after { animation: none !important; transition: none !important; }
+}
+
+/* Small screens */
+@media (max-width: 1000px) {
+  .sow-mechanics { grid-template-columns: 1fr 1fr; }
+  .sow-share { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .sow-nav { flex-wrap: wrap; gap: 0 12px; padding-block: 10px; }
+  .sow-brand { margin-right: auto; }
+  .sow-menu { display: block; }
+  .sow-nav ul { display: none; order: 9; width: 100%; padding-bottom: 12px; }
+  .sow-nav ul.open { display: block; }
+  .sow-nav li a { padding: 0; font-size: 20px; }
+  .sow-hero { align-items: flex-end; min-height: 0; padding: 230px var(--gutter) 40px; }
+  .sow-hero-art { width: 100%; height: 320px; }
+  .sow-hero::after { background: linear-gradient(0deg, var(--dark) calc(100% - 320px), transparent calc(100% - 100px)); }
+  .sow-actions .sow-btn { flex: 1 1 200px; }
+  .sow-game-grid, .sow-mechanics, .sow-events, .sow-votes, .sow-loop { grid-template-columns: 1fr; }
+  .sow-loop li { grid-template-columns: 40px 1fr; align-items: center; padding: 14px 16px; border-top: 0; border-left: 3px solid var(--gold); }
+  .sow-loop svg { grid-row: span 2; margin: 0; }
+  .sow-page .sow-score dl { gap: 6px; }
+  .sow-score dl div { padding: 14px 4px; text-align: center; }
+  .sow-score dd { font-size: clamp(16px, 4.8vw, 24px); }
+  .sow-board .path { display: none; }
+  .sow-board th, .sow-board td { padding-inline: 10px; }
+  .sow-board .rank { width: 36px; }
+  .sow-badge { display: table; margin: 2px 0 0; }
+}
